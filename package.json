@@ -1,0 +1,21 @@
+{
+  "name": "migrate-sc-to-helix6",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scripts that migrate DA Structured Content (schemas and documents) from HTML to the Helix 6 JSON format.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "scan": "node scripts/scan.js",
+    "migrate:schemas": "node scripts/migrate-schemas.js",
+    "migrate:documents": "node scripts/migrate-documents.js",
+    "verify": "node scripts/verify.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@adobe/da-sc-sdk": "^0.9.0"
+  }
+}
