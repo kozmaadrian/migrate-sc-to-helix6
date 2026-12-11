@@ -9,6 +9,8 @@ The conversion uses [`@adobe/da-sc-sdk`](https://www.npmjs.com/package/@adobe/da
 
 For the background and the full plan, see the wiki page [Migrate Structured Content from Document Authoring to Helix 6](https://wiki.corp.adobe.com/pages/viewpage.action?pageId=4171530358).
 
+> **Status: draft example.** The scripts cover case B of the wiki page (section 3.1, Starting point). They read the SC `.html` files from the Helix 5 site (DA). Case A is not implemented yet. In case A, the general Helix 6 migration has already copied the `.html` files to the Helix 6 site, and a script converts them there and then deletes them.
+
 ## Steps
 
 Each step is a separate script. You can run each step on its own, and you can run it again.
