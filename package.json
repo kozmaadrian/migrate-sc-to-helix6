@@ -4,6 +4,10 @@
   "private": true,
   "description": "Scripts that migrate DA Structured Content (schemas and documents) from HTML to the Helix 6 JSON format.",
   "type": "module",
+  "exports": {
+    "./convert-schema": "./lib/convert-schema.js",
+    "./convert-document": "./lib/convert-document.js"
+  },
   "license": "Apache-2.0",
   "engines": {
     "node": ">=22"
