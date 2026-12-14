@@ -111,16 +111,20 @@ Run `node scripts/<script>.js --help` to see all flags of a script.
 
 ## Use the converters in your own code
 
-The converters in `lib/convert-schema.js` and `lib/convert-document.js` have no I/O. To use them in your own code, copy the two files and install `@adobe/da-sc-sdk`.
+The converters in `lib/convert-schema.js` and `lib/convert-document.js` have no I/O. To use them in your own code, install this repository as a dependency and import them through the package exports. You can also copy the two files and install `@adobe/da-sc-sdk`.
+
+```sh
+npm install github:kozmaadrian/migrate-sc-to-helix6#<commit>
+```
 
 ```js
-import { convertSchema } from './convert-schema.js';
-import { convertDocument, isScDocument } from './convert-document.js';
+import { convertSchema } from 'migrate-sc-to-helix6/convert-schema';
+import { convertDocument, isScDocument } from 'migrate-sc-to-helix6/convert-document';
 
-// A schema: the content of /.da/forms/schemas/{name}.html
+// A schema: the content of /.da/forms/schemas/{name}.html. Throws if the schema cannot be wrapped (rule S4).
 const { schema, text: schemaText, errors: schemaErrors } = convertSchema(schemaHtml);
 
-// A document: the content of {path}.html
+// A document: the content of {path}.html. isScDocument needs a da-form block with x-schema-name.
 if (isScDocument(documentHtml)) {
   const { document, text, images, errors } = convertDocument(documentHtml, schema);
   // Write `text` to {path}.json. `errors` is empty if the document is valid.
